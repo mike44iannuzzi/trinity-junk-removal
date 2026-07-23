@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trinity Junk Removal | Suffolk & Nassau County</title>
+<meta name="description" content="Trinity Junk Removal - Remove, Clean, Restore. Junk removal, cleanouts, deliveries & moving help across Suffolk County, NY (Nassau too). Call/text 631-402-4368.">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --black-2: #141414;
+    --green: #5cbf2a;
+    --green-dark: #3f8a1c;
+    --white: #f5f5f5;
+    --gray: #b8b8b8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; height: 100vh; }
+
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  h1, h2, h3 { font-weight: 800; letter-spacing: 1px; }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- INTRO ANIMATION ---------- */
+  #intro {
+    position: fixed;
+    inset: 0;
+    background: var(--black);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #intro .skip {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 13px;
+    color: var(--gray);
+    border: 1px solid #333;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 2;
+  }
+  #intro .skip:hover { color: var(--white); border-color: var(--green); }
+
+  .road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66%;
+    height: 90px;
+    background: linear-gradient(#2a2a2a, #1c1c1c);
+    border-top: 4px solid #3a3a3a;
+    overflow: hidden;
+  }
+  .road::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 8px;
+    transform: translateY(-50%);
+    background-image: repeating-linear-gradient(to right, var(--green) 0 50px, transparent 50px 110px);
+    animation: roadMove 0.5s linear infinite;
+  }
+  @keyframes roadMove {
+    from { background-position-x: 0; }
+    to   { background-position-x: -110px; }
+  }
+
+  .junk-pile {
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    transform: translate(-50%, calc(-100% + 6px));
+    font-size: 64px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    animation: pileLoad 4.6s ease forwards;
+  }
+  .junk-pile::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 220px;
+    height: 22px;
+    background: radial-gradient(ellipse, rgba(0,0,0,0.55), transparent 70%);
+    transform: translateX(-50%);
+    z-index: -1;
+  }
+  .junk-pile span { display: inline-block; filter: drop-shadow(0 4px 3px rgba(0,0,0,0.4)); }
+  .junk-pile span:nth-child(1) { font-size: 0.8em; transform: rotate(-8deg); }
+  .junk-pile span:nth-child(2) { font-size: 1.15em; transform: rotate(4deg); margin-bottom: 6px; }
+  .junk-pile span:nth-child(3) { font-size: 0.75em; transform: rotate(-12deg); }
+  .junk-pile span:nth-child(4) { font-size: 0.95em; transform: rotate(10deg); margin-left: -14px; }
+  .junk-pile span:nth-child(5) { font-size: 0.65em; transform: rotate(-4deg); margin-left: -10px; margin-bottom: 30px; }
+
+  @keyframes pileLoad {
+    0%   { opacity: 1; transform: translate(-50%, calc(-100% + 6px)) scale(1); }
+    46%  { opacity: 1; transform: translate(-50%, calc(-100% + 6px)) scale(1); }
+    60%  { opacity: 0; transform: translate(-50%, calc(-100% + 6px)) scale(0.25) rotate(20deg); }
+    100% { opacity: 0; }
+  }
+
+  .truck {
+    position: absolute;
+    top: 66%;
+    left: -40%;
+    transform: translateY(-84%);
+    font-size: 190px;
+    line-height: 1;
+    animation: driveThrough 4.6s cubic-bezier(.45,.05,.55,.95) forwards,
+               truckBounce 0.18s ease-in-out infinite;
+    white-space: nowrap;
+    filter: drop-shadow(0 10px 8px rgba(0,0,0,0.5));
+  }
+  .truck .plate {
+    position: absolute;
+    bottom: 14%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--green);
+    background: #000;
+    padding: 2px 10px;
+    border: 2px solid var(--green);
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .truck .speed-lines {
+    position: absolute;
+    right: 100%;
+    top: 55%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .truck .speed-lines span {
+    display: block;
+    height: 4px;
+    background: rgba(255,255,255,0.55);
+    border-radius: 2px;
+    animation: speedLine 0.4s ease-in-out infinite;
+  }
+  .truck .speed-lines span:nth-child(1) { width: 60px; }
+  .truck .speed-lines span:nth-child(2) { width: 90px; animation-delay: 0.1s; }
+  .truck .speed-lines span:nth-child(3) { width: 45px; animation-delay: 0.2s; }
+
+  @keyframes truckBounce {
+    0%, 100% { transform: translateY(-84%); }
+    50% { transform: translateY(-87%); }
+  }
+  @keyframes speedLine {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.8; }
+  }
+  @keyframes driveThrough {
+    0%   { left: -40%; }
+    46%  { left: 50%; }
+    60%  { left: 50%; }
+    100% { left: 140%; }
+  }
+
+  .intro-fade {
+    position: absolute;
+    inset: 0;
+    background: var(--black);
+    opacity: 0;
+    pointer-events: none;
+    animation: fadeOut 1s ease forwards;
+    animation-delay: 4.5s;
+  }
+  @keyframes fadeOut { to { opacity: 1; } }
+
+  /* ---------- NAV ---------- */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(10,10,10,0.95);
+    border-bottom: 1px solid #1e1e1e;
+    z-index: 100;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  nav .logo-wrap { display: flex; align-items: center; gap: 10px; }
+  nav .logo-wrap img { height: 46px; }
+  nav ul { display: flex; gap: 28px; }
+  nav ul li a { font-size: 14px; font-weight: 600; color: var(--gray); transition: color .2s; }
+  nav ul li a:hover { color: var(--green); }
+  nav .call-btn {
+    background: var(--green);
+    color: #0a0a0a;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .menu-toggle { display: none; background: none; border: none; color: var(--white); font-size: 26px; cursor: pointer; }
+
+  @media (max-width: 720px) {
+    nav ul { display: none; }
+    .menu-toggle { display: block; }
+    nav ul.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: var(--black-2);
+      padding: 20px;
+      gap: 18px;
+      border-bottom: 1px solid #222;
+    }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding: 90px 24px 70px;
+    text-align: center;
+    background: radial-gradient(ellipse at top, #161616 0%, #0a0a0a 60%);
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .hero img.hero-logo {
+    max-width: 260px;
+    margin: 0 auto 24px;
+  }
+  .hero h1 {
+    font-size: 40px;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p.tagline {
+    color: var(--gray);
+    font-size: 18px;
+    max-width: 560px;
+    margin: 0 auto 30px;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: transform .15s, opacity .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--green); color: #0a0a0a; }
+  .btn-outline { border: 2px solid var(--green); color: var(--green); }
+
+  /* ---------- TRUST BAR ---------- */
+  .trust-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    padding: 30px 24px;
+    background: var(--black-2);
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .trust-bar div {
+    font-size: 14px;
+    color: var(--gray);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+  }
+  .trust-bar div .ico { color: var(--green); font-size: 18px; }
+
+  /* ---------- SECTION HEADINGS ---------- */
+  section { padding: 80px 0; }
+  .section-head { text-align: center; margin-bottom: 50px; }
+  .section-head p.eyebrow {
+    color: var(--green);
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .section-head h2 { font-size: 32px; }
+  .section-head p.sub { color: var(--gray); margin-top: 14px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+  .service-card {
+    background: var(--black-2);
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 30px 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .service-card:hover { border-color: var(--green); transform: translateY(-4px); }
+  .service-card .ico { font-size: 34px; margin-bottom: 16px; }
+  .service-card h3 { font-size: 18px; margin-bottom: 10px; }
+  .service-card p { color: var(--gray); font-size: 14px; line-height: 1.5; }
+
+  /* ---------- BEFORE/AFTER ---------- */
+  .ba-wrap { background: var(--black-2); }
+  .ba-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+  .ba-card {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #222;
+  }
+  .ba-imgs { display: grid; grid-template-columns: 1fr 1fr; }
+  .ba-imgs .photo-wrap {
+    position: relative;
+    aspect-ratio: 1/1;
+    overflow: hidden;
+  }
+  .ba-imgs .photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba-imgs .tag {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: #fff;
+    background: rgba(0,0,0,0.6);
+  }
+  .ba-imgs .after .tag { background: var(--green-dark); }
+  .ba-label { padding: 14px 18px; font-size: 14px; color: var(--gray); }
+
+  .ba-photo {
+    width: 100%;
+    display: block;
+  }
+
+  .ba-note {
+    text-align: center;
+    color: var(--gray);
+    font-size: 13px;
+    margin-top: 24px;
+    font-style: italic;
+  }
+
+  .recent-jobs {
+    margin-top: 50px;
+  }
+  .recent-jobs h3 {
+    text-align: center;
+    font-size: 16px;
+    color: var(--gray);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .recent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+  .recent-grid img {
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #222;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-bottom: 50px;
+  }
+  .review-card {
+    background: var(--black-2);
+    border: 1px solid #1e1e1e;
+    border-radius: 12px;
+    padding: 26px;
+  }
+  .review-card .stars { color: var(--green); font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+  .review-card p.quote { color: var(--gray); font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .review-card .who { font-size: 14px; font-weight: 700; }
+  .review-card .who span { color: var(--gray); font-weight: 400; font-size: 12px; display: block; margin-top: 2px; }
+
+  .review-form-wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--black-2);
+    border: 1px solid #1e1e1e;
+    border-radius: 14px;
+    padding: 30px;
+  }
+  .review-form-wrap h3 { font-size: 18px; margin-bottom: 6px; text-align: center; }
+  .review-form-wrap p.sub2 { color: var(--gray); font-size: 13px; text-align: center; margin-bottom: 20px; }
+  .star-select { display: flex; gap: 8px; justify-content: center; font-size: 28px; margin-bottom: 4px; }
+  .star-select span { cursor: pointer; color: #333; transition: color .15s; }
+  .star-select span.active { color: var(--green); }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+  }
+  .about-grid img { border-radius: 14px; width: 100%; }
+  .about-text p { color: var(--gray); line-height: 1.7; margin-bottom: 16px; }
+  @media (max-width: 800px) {
+    .about-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap { background: var(--black-2); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+  }
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  .contact-info .item { margin-bottom: 26px; }
+  .contact-info .item .label { color: var(--green); font-size: 13px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; margin-bottom: 6px; }
+  .contact-info .item .value { font-size: 20px; font-weight: 700; }
+  .contact-info .call-row { display: flex; gap: 14px; margin-top: 10px; flex-wrap: wrap; }
+
+  form {
+    background: var(--black);
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 30px;
+  }
+  form label { display: block; font-size: 13px; color: var(--gray); margin-bottom: 6px; margin-top: 16px; }
+  form label:first-child { margin-top: 0; }
+  form input, form select, form textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: var(--white);
+    font-size: 14px;
+    font-family: inherit;
+  }
+  form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--green); }
+  form button {
+    margin-top: 22px;
+    width: 100%;
+    background: var(--green);
+    color: #0a0a0a;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  form button:hover { opacity: 0.9; }
+  .form-confirm {
+    display: none;
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 8px;
+    background: rgba(92,191,42,0.12);
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-size: 14px;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    padding: 40px 24px;
+    text-align: center;
+    border-top: 1px solid #1a1a1a;
+  }
+  footer img { height: 40px; margin: 0 auto 14px; }
+  footer p { color: var(--gray); font-size: 13px; margin-top: 6px; }
+  footer .fgreen { color: var(--green); font-weight: 700; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body class="locked">
+
+  <!-- INTRO ANIMATION -->
+  <div id="intro">
+    <div class="skip" id="skipBtn">Skip ▸</div>
+    <div class="road"></div>
+    <div class="junk-pile">
+      <span>🪑</span><span>📦</span><span>🛋️</span><span>🗑️</span><span>📺</span>
+    </div>
+    <div class="truck">
+      <div class="speed-lines"><span></span><span></span><span></span></div>
+      🚛
+      <div class="plate">TRINITY</div>
+    </div>
+    <div class="intro-fade"></div>
+  </div>
+
+  <!-- NAV -->
+  <header>
+    <nav>
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Trinity Junk Removal logo">
+      </div>
+      <ul id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#before-after">Before/After</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:6314024368" class="call-btn">📞 631-402-4368</a>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="logo.png" alt="Trinity Junk Removal" class="hero-logo">
+    <h1>Junk Gone. <span>Space Restored.</span></h1>
+    <p class="tagline">Fast, reliable junk removal, cleanouts, deliveries & moving help across Suffolk &amp; Nassau County. Remove. Clean. Restore.</p>
+    <div class="hero-btns">
+      <a href="tel:6314024368" class="btn btn-primary">Call Now</a>
+      <a href="sms:6314024368" class="btn btn-outline">Text Us</a>
+      <a href="#contact" class="btn btn-outline">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div><span class="ico">✔</span> Free Estimates</div>
+    <div><span class="ico">⚡</span> Same/Next-Day Service</div>
+    <div><span class="ico">♻</span> Eco-Friendly Disposal</div>
+    <div><span class="ico">💪</span> We Do the Heavy Lifting</div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">What We Do</p>
+        <h2>Our Services</h2>
+        <p class="sub">From a single old couch to a full property cleanout — we handle it all.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="ico">🗑️</div>
+          <h3>Junk Removal</h3>
+          <p>Furniture, appliances, mattresses, electronics — we haul it away fast.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="ico">🏚️</div>
+          <h3>Cleanouts</h3>
+          <p>Garage, attic, basement, estate & foreclosure cleanouts — start to finish.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="ico">🚚</div>
+          <h3>Deliveries</h3>
+          <p>Need something picked up and delivered? We've got the truck and the muscle.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="ico">📦</div>
+          <h3>Moving Help</h3>
+          <p>Loading, hauling, and moving furniture or boxes locally.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="ico">🌳</div>
+          <h3>Yard Waste & Debris</h3>
+          <p>Branches, leaves, old fencing, and general yard cleanup debris.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="ico">🧱</div>
+          <h3>Construction Debris</h3>
+          <p>Drywall, wood, tile, and other renovation & demo leftovers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <div class="ba-wrap">
+    <section id="before-after">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">See The Difference</p>
+          <h2>Before &amp; After</h2>
+          <p class="sub">See the kind of results you can expect.</p>
+        </div>
+        <div class="ba-grid">
+          <div class="ba-card reveal">
+            <img class="ba-photo" src="job-garage-couch.jpg" alt="Garage before and after junk removal — old couch and clutter removed" loading="lazy">
+            <div class="ba-label">Garage Cleanout — Suffolk County</div>
+          </div>
+          <div class="ba-card reveal">
+            <img class="ba-photo" src="job-garage-driveway.jpg" alt="Garage before and after cleanout — moving boxes removed" loading="lazy">
+            <div class="ba-label">Move-Out Cleanout</div>
+          </div>
+          <div class="ba-card reveal">
+            <img class="ba-photo" src="job-walkway.jpg" alt="Exterior walkway before and after junk removal" loading="lazy">
+            <div class="ba-label">Exterior Cleanup</div>
+          </div>
+        </div>
+
+        <div class="recent-jobs reveal">
+          <h3>More Recent Jobs</h3>
+          <div class="recent-grid">
+            <img src="job-garage-boxes.jpg" alt="Garage packed with moving boxes before cleanout" loading="lazy">
+            <img src="job-driveway-pile.jpg" alt="Junk pile ready for pickup" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">Customer Reviews</p>
+        <h2>What People Are Saying</h2>
+        <p class="sub">Your feedback helps us keep raising the bar. Let us know how we did.</p>
+      </div>
+
+      <div class="review-form-wrap reveal">
+        <h3>Leave Us a Review</h3>
+        <p class="sub2">Worked with us? Let us know how it went.</p>
+        <form id="reviewForm">
+          <div class="star-select" id="starSelect">
+            <span data-val="1">★</span><span data-val="2">★</span><span data-val="3">★</span><span data-val="4">★</span><span data-val="5">★</span>
+          </div>
+          <label for="revName">Name</label>
+          <input type="text" id="revName" required>
+          <label for="revText">Your review</label>
+          <textarea id="revText" rows="3" required placeholder="Tell us about your experience"></textarea>
+          <button type="submit">Submit Review</button>
+          <div class="form-confirm" id="reviewConfirm">Thanks for the feedback! We appreciate it.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container about-grid">
+      <img src="logo.png" alt="Trinity Junk Removal" class="reveal">
+      <div class="about-text reveal">
+        <p class="eyebrow" style="color:var(--green); font-weight:700; letter-spacing:2px; font-size:13px; text-transform:uppercase; margin-bottom:10px;">About Us</p>
+        <h2 style="margin-bottom:18px;">Local, Reliable, Hard-Working</h2>
+        <p>Trinity Junk Removal is a locally owned junk removal company proudly serving Suffolk and Nassau County. We provide homeowners and businesses with a fast, honest, no-hassle way to clear out unwanted junk.</p>
+        <p>No job is too big or too small. From a single item pickup to a full property cleanout, we show up on time, handle the heavy lifting, and leave the space clean.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-wrap">
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>Get a Free Quote</h2>
+          <p class="sub">Call or text us now — we'll get back to you fast.</p>
+        </div>
+        <div class="contact-info reveal" style="max-width:420px; margin:0 auto; text-align:center;">
+          <div class="item">
+            <div class="label">Phone / Text</div>
+            <div class="value" style="font-size:28px;">631-402-4368</div>
+            <div class="call-row" style="justify-content:center;">
+              <a href="tel:6314024368" class="btn btn-primary">📞 Call</a>
+              <a href="sms:6314024368" class="btn btn-outline">💬 Text</a>
+            </div>
+          </div>
+          <div class="item">
+            <div class="label">Service Area</div>
+            <div class="value">Suffolk County, NY</div>
+            <p style="color:var(--gray); font-size:14px; margin-top:4px;">Also serving select areas of Nassau County</p>
+          </div>
+          <div class="item">
+            <div class="label">Hours</div>
+            <div class="value">7 Days a Week</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <img src="logo.png" alt="Trinity Junk Removal">
+    <p><span class="fgreen">Trinity Junk Removal</span> — Remove &middot; Clean &middot; Restore</p>
+    <p>Serving Suffolk County, NY (and Nassau County) &middot; 631-402-4368</p>
+    <p>&copy; <span id="year"></span> Trinity Junk Removal. All rights reserved.</p>
+  </footer>
+
+<script>
+  // Intro animation lock/unlock
+  const intro = document.getElementById('intro');
+  const skipBtn = document.getElementById('skipBtn');
+  function endIntro() {
+    intro.style.display = 'none';
+    document.body.classList.remove('locked');
+  }
+  const introSeen = sessionStorage.getItem('trinityIntroSeen');
+  if (introSeen) {
+    endIntro();
+  } else {
+    setTimeout(() => {
+      endIntro();
+      sessionStorage.setItem('trinityIntroSeen', '1');
+    }, 5500);
+  }
+  skipBtn.addEventListener('click', () => {
+    endIntro();
+    sessionStorage.setItem('trinityIntroSeen', '1');
+  });
+
+  // Mobile menu
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Quote form (no backend yet — just confirms and points to call/text)
+  const quoteForm = document.getElementById('quoteForm');
+  const formConfirm = document.getElementById('formConfirm');
+  quoteForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    formConfirm.style.display = 'block';
+    quoteForm.querySelector('button').style.display = 'none';
+  });
+
+  // Review star select
+  let selectedStars = 5;
+  const starSpans = document.querySelectorAll('#starSelect span');
+  function paintStars(val) {
+    starSpans.forEach(s => s.classList.toggle('active', Number(s.dataset.val) <= val));
+  }
+  paintStars(selectedStars);
+  starSpans.forEach(s => {
+    s.addEventListener('click', () => { selectedStars = Number(s.dataset.val); paintStars(selectedStars); });
+  });
+
+  // Review form (no backend yet — just confirms)
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewConfirm = document.getElementById('reviewConfirm');
+  reviewForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    reviewConfirm.style.display = 'block';
+    reviewForm.querySelector('button').style.display = 'none';
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
